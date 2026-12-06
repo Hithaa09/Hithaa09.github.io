@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — translated 1:1 from the Stitch Tailwind config
+ * (see the code.html files under design-source/stitch-export).
+ */
+@theme {
+  /* colours */
+  --color-forest: #17572f;
+  --color-ink-black: #141414;
+  --color-on-ink-black: #ffffff;
+  --color-card-smartqr: #c6c888;
+  --color-card-lango: #4659fd;
+  --color-card-polyglot: #f4e1fa;
+  --color-card-orbit: #fcbaa9;
+  --color-card-medintel: #b0e1f7;
+  --color-card-ravi: #ccf6d5;
+  --color-card-cura: #fef4c5;
+  --color-card-fact: #fac3a3;
+  --color-light-primary: #17572f;
+  --color-light-on-primary: #ffffff;
+  --color-light-surface: #faf9f6;
+  --color-light-on-surface: #141414;
+  --color-light-surface-container: #fffdf9;
+  --color-light-on-surface-variant: #464745;
+  --color-light-outline: #141414;
+  --color-light-outline-variant: #d4d2cc;
+
+  /* type scale: size / line-height / letter-spacing / weight */
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 64px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 40px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 700;
+  --text-title-md: 15px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 19px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.6px;
+  --text-label-sm--font-weight: 400;
+}
+
+/* font families are provided by next/font (see app/layout.tsx) */
+@theme inline {
+  --font-headline: var(--font-newsreader), serif;
+  --font-title: var(--font-newsreader), serif;
+  --font-body: var(--font-plex-mono), monospace;
+  --font-label: var(--font-plex-mono), monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-light-surface);
+    /* updated at runtime by the header; this is the pre-hydration fallback */
+    --header-h: 65px;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* Stitch: sharp corners everywhere */
+  *,
+  ::before,
+  ::after {
+    border-radius: 0;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* "more" section: instax-style prints hanging from a line (see components/more) */
+@layer components {
+  .more-label {
+    font-family: var(--font-body);
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-light-on-surface-variant);
+  }
+  .more-group {
+    padding-bottom: 72px;
+  }
+  .more-group > .more-label {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .more-line {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    column-gap: 32px;
+    row-gap: 64px;
+    min-height: 120px;
+  }
+  @media (min-width: 1024px) {
+    .more-line {
+      justify-content: space-between;
+    }
+  }
+  .more-line-svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .more-line-svg path {
+    fill: none;
+    stroke: var(--color-light-outline);
+    stroke-width: 1;
+  }
+
+  /* a print on its peg; `translate` (set from JS) drops it onto the curve */
+  .more-hang {
+    position: relative;
+    flex: none;
+    width: 190px;
+    max-width: 100%;
+    transform-origin: 50% 0;
+  }
+  .more-hang-wide {
+    width: 390px;
+  }
+  /* phones: two prints per row (the group photo takes a whole row) */
+  @media (max-width: 639px) {
+    .more-line {
+      column-gap: 16px;
+      row-gap: 56px;
+    }
+    .more-hang {
+      width: calc(50% - 8px);
+    }
+    .more-hang-wide {
+      width: 100%;
+    }
+    .more-line .more-note {
+      width: 100%;
+      padding-top: 0;
+    }
+  }
+  .more-hang::before {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: -9px;
+    width: 11px;
+    height: 27px;
+    transform: translateX(-50%);
+    background: var(--peg);
+    border: 1px solid var(--color-light-outline);
+  }
+  .more-hang::after {
+    content: "";
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 5px;
+    width: 11px;
+    height: 1px;
+    transform: translateX(-50%);
+    background: var(--color-light-outline);
+    opacity: 0.55;
+  }
+  .more-hang:hover {
+    animation: more-sway 2.4s ease-in-out;
+  }
+  @keyframes more-sway {
+    0% { transform: rotate(0); }
+    22% { transform: rotate(2.4deg); }
+    52% { transform: rotate(-1.8deg); }
+    78% { transform: rotate(0.8deg); }
+    100% { transform: rotate(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .more-hang:hover {
+      animation: none;
+    }
+  }
+
+  .more-pola {
+    position: relative;
+    width: 100%;
+    padding: 13px 13px 54px 12px;
+    background: linear-gradient(180deg, #f8f8f6 0%, #f5f4f2 70%, #f1f0ee 100%);
+    box-shadow:
+      0 0 0 0.5px rgba(0, 0, 0, 0.1),
+      0 2px 3px rgba(0, 0, 0, 0.14),
+      0 12px 14px -8px rgba(0, 0, 0, 0.38);
+  }
+  /* the faint ridge above the print's bottom margin */
+  .more-pola::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 40px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.02);
+  }
+  .more-win {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #000;
+  }
+  .more-win::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.28),
+      inset 0 0 7px rgba(0, 0, 0, 0.22);
+  }
+  .more-zoom {
+    cursor: zoom-in;
+  }
+  .more-zoom:focus-visible {
+    outline: 2px solid var(--color-light-primary);
+    outline-offset: 3px;
+  }
+  .more-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: saturate(0.9) contrast(0.94) brightness(1.03) sepia(0.06);
+  }
+  .more-photo-wide {
+    aspect-ratio: 1600 / 873;
+  }
+
+  .more-note {
+    align-self: center;
+    width: min(250px, 100%);
+    padding-top: 28px;
+  }
+}
