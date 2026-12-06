@@ -23,45 +23,6 @@ export const PROJECTS: readonly Project[] = [
     links: [],
   },
   {
-    id: "lango",
-    date: "2025",
-    title: "Lango",
-    shortDesc: "Real-time spoken language identification.",
-    category: "Spoken language identification",
-    fullDesc:
-      "real-time spoken language identification built with openai whisper, fastapi and next.js.",
-    image: "/images/preview-lango.png",
-    accentClass: "bg-card-lango",
-    links: [{ kind: "github", href: "https://github.com/Hithaa09/Lango" }],
-  },
-  {
-    id: "polyglot",
-    date: "2024",
-    title: "Polyglot Minutes",
-    shortDesc: "AI meeting summarizer.",
-    category: "Meeting summarizer",
-    fullDesc:
-      "an ai-powered meeting summarizer that generates transcripts, summaries and key insights from meeting audio using speech recognition and nlp.",
-    image: "/images/preview-polyglot.png",
-    accentClass: "bg-card-polyglot",
-    links: [{ kind: "github", href: "https://github.com/Hithaa09/Polygot-Minutes" }],
-  },
-  {
-    id: "orbit",
-    date: "2024",
-    title: "Orbit",
-    shortDesc: "Save links, notes and ideas in one place.",
-    category: "Full-stack web app",
-    fullDesc:
-      "a full-stack web app to save links, notes, images and instagram embeds, organised into collections, tagged, favourited and searchable. built with next.js, prisma, postgresql, nextauth and tailwind.",
-    image: "/images/preview-orbit.png",
-    accentClass: "bg-card-orbit",
-    links: [
-      { kind: "github", href: "https://github.com/Hithaa09/Orbit-app" },
-      { kind: "live", href: "https://orbit-app-xi.vercel.app" },
-    ],
-  },
-  {
     id: "medintel",
     date: "2024",
     title: "MedIntel",
@@ -92,6 +53,21 @@ export const PROJECTS: readonly Project[] = [
     ],
   },
   {
+    id: "orbit",
+    date: "2024",
+    title: "Orbit",
+    shortDesc: "Save links, notes and ideas in one place.",
+    category: "Full-stack web app",
+    fullDesc:
+      "a full-stack web app to save links, notes, images and instagram embeds, organised into collections, tagged, favourited and searchable. built with next.js, prisma, postgresql, nextauth and tailwind.",
+    image: "/images/preview-orbit.png",
+    accentClass: "bg-card-orbit",
+    links: [
+      { kind: "github", href: "https://github.com/Hithaa09/Orbit-app" },
+      { kind: "live", href: "https://orbit-app-xi.vercel.app" },
+    ],
+  },
+  {
     id: "cura",
     date: "2024",
     title: "Cura",
@@ -114,5 +90,29 @@ export const PROJECTS: readonly Project[] = [
     image: "/images/preview-fact.png",
     accentClass: "bg-card-fact",
     links: [{ kind: "github", href: "https://github.com/Hithaa09/fact-knowledge-layer" }],
+  },
+  {
+    id: "lango",
+    date: "2025",
+    title: "Lango",
+    shortDesc: "Real-time spoken language identification.",
+    category: "Spoken language identification",
+    fullDesc:
+      "real-time spoken language identification built with openai whisper, fastapi and next.js.",
+    image: "/images/preview-lango.png",
+    accentClass: "bg-card-lango",
+    links: [{ kind: "github", href: "https://github.com/Hithaa09/Lango" }],
+  },
+  {
+    id: "polyglot",
+    date: "2024",
+    title: "Polyglot Minutes",
+    shortDesc: "AI meeting summarizer.",
+    category: "Meeting summarizer",
+    fullDesc:
+      "an ai-powered meeting summarizer that generates transcripts, summaries and key insights from meeting audio using speech recognition and nlp.",
+    image: "/images/preview-polyglot.png",
+    accentClass: "bg-card-polyglot",
+    links: [{ kind: "github", href: "https://github.com/Hithaa09/Polygot-Minutes" }],
   },
 ];
