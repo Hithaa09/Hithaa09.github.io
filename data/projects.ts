@@ -69,7 +69,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: "cura",
-    date: "2024",
+    date: "2025",
     title: "Cura",
     shortDesc: "Healthcare appointment manager.",
     category: "Healthcare appointment & follow-up manager",
