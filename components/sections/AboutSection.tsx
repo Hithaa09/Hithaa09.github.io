@@ -7,6 +7,15 @@ import Section from "./Section";
 const TITLE = "font-headline text-[18px] leading-[1.25] font-bold text-light-on-surface";
 const MUTED = "font-body text-body-sm text-light-on-surface-variant";
 
+// Colours taken from the project cards, written out in full so Tailwind can see them.
+const OPEN_TO_BLOCKS = [
+  "shadow-[-6px_-6px_0_0_var(--color-card-smartqr)]",
+  "shadow-[-6px_-6px_0_0_var(--color-card-orbit)]",
+  "shadow-[-6px_-6px_0_0_var(--color-card-medintel)]",
+  "shadow-[-6px_-6px_0_0_var(--color-card-cura)]",
+  "shadow-[-6px_-6px_0_0_var(--color-card-polyglot)]",
+];
+
 export default function AboutSection() {
   return (
     <Section id="about" labelledBy="about-heading">
@@ -29,12 +38,13 @@ export default function AboutSection() {
             <span aria-hidden="true" className="mt-[0.6em] h-0.5 w-6 shrink-0 bg-light-primary" />
             {ABOUT.openToLabel}
           </span>
-          {/* Outlined chips for the roles being looked for. */}
-          <ul className="flex flex-wrap gap-2.5">
-            {ABOUT.openTo.map((field) => (
+          {/* Same device as the project cards: a flat colour block offset up and to the left
+              of a plain black-bordered box. */}
+          <ul className="flex flex-wrap gap-x-5 gap-y-4 pl-1.5 pt-1.5">
+            {ABOUT.openTo.map((field, i) => (
               <li
                 key={field}
-                className="border border-ink-black bg-white px-4 py-2 font-body text-body-sm text-ink-black"
+                className={`border border-ink-black bg-white px-4 py-2 font-body text-body-sm text-ink-black ${OPEN_TO_BLOCKS[i % OPEN_TO_BLOCKS.length]}`}
               >
                 {field}
               </li>
