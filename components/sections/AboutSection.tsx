@@ -7,13 +7,14 @@ import Section from "./Section";
 const TITLE = "font-headline text-[18px] leading-[1.25] font-bold text-light-on-surface";
 const MUTED = "font-body text-body-sm text-light-on-surface-variant";
 
-// Colours taken from the project cards, written out in full so Tailwind can see them.
+// Colours from the project cards (yellow and lilac are stronger versions of the Cura and
+// Polyglot card colours), written out in full so Tailwind can see them.
 const OPEN_TO_BLOCKS = [
   "shadow-[-6px_-6px_0_0_var(--color-card-smartqr)]",
   "shadow-[-6px_-6px_0_0_var(--color-card-orbit)]",
   "shadow-[-6px_-6px_0_0_var(--color-card-medintel)]",
-  "shadow-[-6px_-6px_0_0_var(--color-card-cura)]",
-  "shadow-[-6px_-6px_0_0_var(--color-card-polyglot)]",
+  "shadow-[-6px_-6px_0_0_#f2d45c]",
+  "shadow-[-6px_-6px_0_0_#d6b3ee]",
 ];
 
 export default function AboutSection() {
