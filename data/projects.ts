@@ -2,9 +2,9 @@ import type { Project } from "@/types/project";
 
 /*
  * Colours and layout come from the Stitch export. GitHub links and the
- * descriptions for cura and fact come from the public repos at
- * https://github.com/Hithaa09. MedIntel, Polyglot Minutes and Lango match the resume.
- * Orbit's copy and the live links come from the READMEs. Ravi's copy and live link come from its PROJECT_STATUS.md and the repo's
+ * descriptions for cura, fact and orbit come from the READMEs of the public repos at
+ * https://github.com/Hithaa09, as do the live links. MedIntel, Polyglot Minutes and Lango
+ * match the resume. Ravi's copy and live link come from its PROJECT_STATUS.md and the repo's
  * website field. SmartQR matches the resume (July - September 2026). Years are as in the
  * Stitch design (seasons removed) except fact, which follows its repo.
  * To add another link type, push `{ kind: "other", label: "...", href: "..." }`.
@@ -74,7 +74,7 @@ export const PROJECTS: readonly Project[] = [
     shortDesc: "Healthcare appointment manager.",
     category: "Healthcare appointment & follow-up manager",
     fullDesc:
-      "a healthcare appointment and follow-up manager built with next.js and prisma, with llm-generated pre- and post-visit summaries, google calendar and email notifications.",
+      "a clinic appointment platform with separate patient, doctor and admin portals. patients book a slot and describe their symptoms in advance, and an llm writes a pre-visit summary with an urgency level for the doctor. after the visit, the doctor's notes become a patient-friendly summary with a medication schedule. both sides get email confirmations and google calendar events.\n\nbuilt with next.js, typescript, prisma and postgresql, with role-based jwt auth. double booking is prevented by a postgres unique index rather than application-level locking, and a slot is held for five minutes while a patient confirms. when a doctor takes leave, the affected appointments are cancelled and the patients notified. the llm, email and calendar integrations each fall back gracefully when they aren't configured.",
     image: "/images/preview-cura.png",
     accentClass: "bg-card-cura",
     links: [{ kind: "github", href: "https://github.com/Hithaa09/cura" }],
@@ -86,7 +86,7 @@ export const PROJECTS: readonly Project[] = [
     shortDesc: "PDF fact extraction layer.",
     category: "Document intelligence layer",
     fullDesc:
-      "built for the superjoin vit 2026 assignment: pdf fact extraction, grounding, and cross-document reconciliation.",
+      "built for the superjoin vit 2026 engineering intern assignment. it extracts checkable facts from pdfs, grounds every one in the exact source quote, and works out whether facts across documents corroborate, contradict, or can be reconciled by context such as period, scope, units or currency. the hard part is deciding whether two figures are comparable at all, not just spotting that they differ.\n\nan eight-stage pipeline: pdf ingest, a code-only prefilter, structured table parsing, llm extraction, verification, canonicalisation, cohorting and a ten-rung reconciliation ladder. a claim whose quote isn't a literal match for the source is rejected. run on delhivery's prospectus, annual report and earnings presentation, it produced 474 claims and 356 relations, and about 81% of verdicts were decided by plain code rules with no llm. it falls back across anthropic, gemini, groq and a local ollama model, so it also runs with no paid api.",
     image: "/images/preview-fact.png",
     accentClass: "bg-card-fact",
     links: [{ kind: "github", href: "https://github.com/Hithaa09/fact-knowledge-layer" }],
