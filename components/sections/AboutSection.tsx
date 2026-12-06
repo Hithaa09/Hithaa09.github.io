@@ -1,7 +1,6 @@
 import PageHeading from "@/components/layout/PageHeading";
 import JourneyCard from "@/components/about/JourneyCard";
 import Button from "@/components/ui/Button";
-import SkillTag from "@/components/skills/SkillTag";
 import { ABOUT, CLUBS, JOURNEY } from "@/data/about";
 import Section from "./Section";
 
@@ -26,12 +25,19 @@ export default function AboutSection() {
         </p>
 
         <div className="mt-6">
-          <span className="block font-body text-label-sm uppercase tracking-widest text-light-on-surface-variant mb-2.5">
+          <span className="flex items-start gap-3 font-body text-body-sm font-semibold uppercase tracking-widest text-light-on-surface mb-3">
+            <span aria-hidden="true" className="mt-[0.6em] h-0.5 w-6 shrink-0 bg-light-primary" />
             {ABOUT.openToLabel}
           </span>
-          <ul className="flex flex-wrap gap-2">
+          {/* Filled, so these read as "what I'm looking for" and not as another skills list. */}
+          <ul className="flex flex-wrap gap-2.5">
             {ABOUT.openTo.map((field) => (
-              <SkillTag key={field} name={field} />
+              <li
+                key={field}
+                className="border border-light-primary bg-light-primary px-4 py-2 font-body text-body-sm text-light-on-primary"
+              >
+                {field}
+              </li>
             ))}
           </ul>
         </div>
