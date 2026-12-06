@@ -54,7 +54,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: "orbit",
-    date: "2024",
+    date: "2025",
     title: "Orbit",
     shortDesc: "Save links, notes and ideas in one place.",
     category: "Full-stack web app",
