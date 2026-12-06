@@ -34,7 +34,7 @@ export default function AboutSection() {
             {ABOUT.openTo.map((field) => (
               <li
                 key={field}
-                className="border border-light-primary bg-light-primary px-4 py-2 font-body text-body-sm text-light-on-primary"
+                className="border border-ink-black bg-ink-black px-4 py-2 font-body text-body-sm text-on-ink-black"
               >
                 {field}
               </li>
