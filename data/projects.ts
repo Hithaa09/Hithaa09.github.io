@@ -2,9 +2,9 @@ import type { Project } from "@/types/project";
 
 /*
  * Colours and layout come from the Stitch export. GitHub links and the
- * descriptions for lango, polyglot, cura and fact come from the public repos at
- * https://github.com/Hithaa09. Orbit and MedIntel copy and their live links come from
- * their READMEs. Ravi's copy and live link come from its PROJECT_STATUS.md and the repo's
+ * descriptions for cura and fact come from the public repos at
+ * https://github.com/Hithaa09. MedIntel, Polyglot Minutes and Lango match the resume.
+ * Orbit's copy and the live links come from the READMEs. Ravi's copy and live link come from its PROJECT_STATUS.md and the repo's
  * website field. SmartQR matches the resume (July - September 2026). Years are as in the
  * Stitch design (seasons removed) except fact, which follows its repo.
  * To add another link type, push `{ kind: "other", label: "...", href: "..." }`.
@@ -29,7 +29,7 @@ export const PROJECTS: readonly Project[] = [
     shortDesc: "Healthcare claims analytics.",
     category: "Healthcare claims analytics",
     fullDesc:
-      "a full-stack healthcare analytics platform. it ingests medicare inpatient claims through an etl pipeline into postgresql, serves them through a jwt-authenticated fastapi api, and shows them in an interactive dashboard with ml patient risk scoring and provider anomaly detection.",
+      "a full-stack healthcare analytics platform. an etl pipeline ingests 1,000 medicare inpatient claims into postgresql, which a jwt-authenticated python fastapi rest api serves to an interactive dashboard.\n\ntrained a random forest classifier to predict patient spending risk, using a temporal train-test split so the evaluation is realistic and doesn't leak data. an isolation forest anomaly detector flags 20 potentially high-risk providers out of 544 records. containerised with docker and deployed on render.",
     image: "/images/preview-medintel.png",
     accentClass: "bg-card-medintel",
     links: [
@@ -98,7 +98,7 @@ export const PROJECTS: readonly Project[] = [
     shortDesc: "Real-time spoken language identification.",
     category: "Spoken language identification",
     fullDesc:
-      "real-time spoken language identification built with openai whisper, fastapi and next.js.",
+      "a full-stack app that identifies the spoken language (english, telugu, tamil or hindi) in real time from live microphone audio. it streams 16khz pcm over websocket to a fastapi backend running whisper (faster-whisper) at 200ms per chunk on cpu, with a next.js front end.\n\nreplaced an earlier mfcc + svm classifier that overfit to speaker identity with whisper, which needs no training and works across speakers. containerised with docker for reproducible deployment.",
     image: "/images/preview-lango.png",
     accentClass: "bg-card-lango",
     links: [{ kind: "github", href: "https://github.com/Hithaa09/Lango" }],
@@ -107,10 +107,10 @@ export const PROJECTS: readonly Project[] = [
     id: "polyglot",
     date: "2024",
     title: "Polyglot Minutes",
-    shortDesc: "AI meeting summarizer.",
+    shortDesc: "Local, privacy-first meeting summarizer.",
     category: "Meeting summarizer",
     fullDesc:
-      "an ai-powered meeting summarizer that generates transcripts, summaries and key insights from meeting audio using speech recognition and nlp.",
+      "a fully local, privacy-first meeting summarizer. it transcribes audio and video with on-device whisper, then a locally hosted llama 3.2 model (through ollama) writes a structured summary: key points, decisions and prioritised action items. no data leaves the machine and no external api keys are needed.\n\nan async fastapi pipeline has endpoints for transcription, llm-based analysis and combined processing, with markdown export and configurable model sizes to trade off speed, accuracy and ram.",
     image: "/images/preview-polyglot.png",
     accentClass: "bg-card-polyglot",
     links: [{ kind: "github", href: "https://github.com/Hithaa09/Polygot-Minutes" }],
