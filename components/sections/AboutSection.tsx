@@ -29,12 +29,12 @@ export default function AboutSection() {
             <span aria-hidden="true" className="mt-[0.6em] h-0.5 w-6 shrink-0 bg-light-primary" />
             {ABOUT.openToLabel}
           </span>
-          {/* Filled, so these read as "what I'm looking for" and not as another skills list. */}
+          {/* Outlined chips for the roles being looked for. */}
           <ul className="flex flex-wrap gap-2.5">
             {ABOUT.openTo.map((field) => (
               <li
                 key={field}
-                className="border border-ink-black bg-ink-black px-4 py-2 font-body text-body-sm text-on-ink-black"
+                className="border border-ink-black bg-white px-4 py-2 font-body text-body-sm text-ink-black"
               >
                 {field}
               </li>
